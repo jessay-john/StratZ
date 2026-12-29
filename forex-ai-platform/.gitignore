@@ -1,0 +1,15 @@
+.env
+.env.host
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+backend/datasets/**/*.csv
+backend/datasets/**/*.csv.gz
+backend/datasets/**/*.bi5
+backend/datasets/_raw/*
+!backend/datasets/_raw/.gitkeep

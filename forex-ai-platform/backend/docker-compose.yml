@@ -1,0 +1,96 @@
+name: forexai
+
+x-backend: &backend
+  build:
+    context: .
+    target: dev
+  env_file: .env
+  volumes:
+    - .:/app
+    - ./datasets:/data/datasets
+
+services:
+  db:
+    image: timescale/timescaledb:2.17.2-pg16   # pin at project start; verify the tag exists (spec D-16)
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-forex}
+      POSTGRES_USER: ${POSTGRES_USER:-forex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports: ['5432:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports: ['6379:6379']
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    command: alembic upgrade head
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports: ['8000:8000', '5678:5678']   # 5678 = optional debugpy attach
+    depends_on: &app_deps
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *backend
+    command: arq app.workers.arq_settings.WorkerSettings
+    depends_on: *app_deps
+    profiles: [workers]          # enable from MS-4: docker compose --profile workers up
+
+  scheduler:
+    <<: *backend
+    command: python -m app.workers.scheduler
+    depends_on: *app_deps
+    profiles: [workers]          # enable from MS-4
+
+  stream-worker:
+    <<: *backend
+    command: python -m app.streaming.stream_worker
+    depends_on: *app_deps
+    profiles: [streaming]        # enable from MS-6
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ../frontend:/app
+    environment:
+      VITE_API_BASE_URL: http://api:8000   # Vite dev proxy target inside the Compose network
+      VITE_USE_DEV_PROXY: 'true'
+    command: sh -c 'npm install && npm run dev -- --host 0.0.0.0'
+    ports: ['5173:5173']
+    depends_on: [api]
+    profiles: [frontend]         # docker compose --profile frontend up
+
+  prometheus:
+    image: prom/prometheus:latest   # pin before first use
+    volumes: ['./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro']
+    ports: ['9090:9090']
+    profiles: [observability]
+
+  grafana:
+    image: grafana/grafana:latest   # pin before first use
+    ports: ['3001:3000']
+    profiles: [observability]
+
+volumes:
+  pgdata:
+  redisdata:

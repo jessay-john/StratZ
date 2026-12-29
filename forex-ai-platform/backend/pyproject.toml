@@ -1,0 +1,70 @@
+[project]
+name = 'forex-ai-backend'
+version = '0.0.0'
+requires-python = '>=3.12'
+
+[tool.ruff]
+line-length = 110
+target-version = 'py312'
+
+[tool.ruff.lint]
+select = ['E', 'F', 'I', 'B', 'UP', 'ASYNC', 'S', 'C4', 'PT', 'RET', 'SIM']
+ignore = ['S101']
+
+[tool.ruff.lint.per-file-ignores]
+'tests/**' = ['S']
+
+[tool.mypy]
+python_version = '3.12'
+strict = true
+plugins = ['pydantic.mypy']
+packages = ['app']
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = 'auto'
+testpaths = ['tests']
+addopts = '-ra --strict-markers'
+markers = [
+    'integration: needs the Compose stack (db and redis)',
+    'e2e: needs the full stack and the frontend',
+    'slow: long-running test',
+]
+
+[tool.coverage.run]
+source = ['app']
+
+[tool.coverage.report]
+# Spec 13.2: raise to 85 overall (95 for validation, timeframe, analysis, risk, backtest) once MS-2 is done.
+fail_under = 0
+
+# ---- Architecture rules (spec section 1.2) ----
+[tool.importlinter]
+root_package = 'app'
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = 'Analysis library is pure (no I/O, no database, no network)'
+type = 'forbidden'
+source_modules = ['app.analysis']
+forbidden_modules = [
+    'app.database', 'app.providers', 'app.services', 'app.api', 'app.agents',
+    'app.streaming', 'app.workers', 'sqlalchemy', 'httpx', 'redis', 'requests',
+]
+
+[[tool.importlinter.contracts]]
+name = 'Providers know nothing about the database or higher layers'
+type = 'forbidden'
+source_modules = ['app.providers']
+forbidden_modules = ['app.database', 'app.services', 'app.api']
+
+[[tool.importlinter.contracts]]
+name = 'Agents use services through interfaces only'
+type = 'forbidden'
+source_modules = ['app.agents']
+forbidden_modules = ['app.database', 'app.providers']
+
+[[tool.importlinter.contracts]]
+name = 'Layering: api above services above database'
+type = 'layers'
+layers = ['app.api', 'app.services', 'app.database']

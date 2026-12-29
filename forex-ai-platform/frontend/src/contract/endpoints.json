@@ -1,0 +1,282 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/health/live",
+    "feature": "Backend reachability",
+    "milestone": "MS-0",
+    "required": true,
+    "used_by": "TopBar"
+  },
+  {
+    "method": "GET",
+    "path": "/api/health/ready",
+    "feature": "Backend readiness",
+    "milestone": "MS-5",
+    "required": false,
+    "used_by": "Settings"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/status",
+    "feature": "System status",
+    "milestone": "MS-5",
+    "required": false,
+    "used_by": "Settings"
+  },
+  {
+    "method": "GET",
+    "path": "/api/providers",
+    "feature": "Provider list and health",
+    "milestone": "MS-5",
+    "required": true,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forex/pairs",
+    "feature": "Pair list",
+    "milestone": "MS-5",
+    "required": true,
+    "used_by": "All market pages"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forex/{pair}/historical",
+    "feature": "Candles",
+    "milestone": "MS-5",
+    "required": true,
+    "used_by": "Charts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forex/{pair}/live",
+    "feature": "Live quote",
+    "milestone": "MS-5",
+    "required": true,
+    "used_by": "Dashboard, Markets"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forex/{pair}/spread",
+    "feature": "Spread history",
+    "milestone": "MS-5",
+    "required": false,
+    "used_by": "Markets"
+  },
+  {
+    "method": "POST",
+    "path": "/api/data/sync/{provider}",
+    "feature": "Start sync",
+    "milestone": "MS-4",
+    "required": true,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/data/sync/jobs/{job_id}",
+    "feature": "Sync job status",
+    "milestone": "MS-4",
+    "required": true,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/data/sync/logs",
+    "feature": "Sync logs",
+    "milestone": "MS-4",
+    "required": true,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/data/quality",
+    "feature": "Quality issues",
+    "milestone": "MS-4",
+    "required": true,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/data/quality/summary",
+    "feature": "Quality scores",
+    "milestone": "MS-4",
+    "required": false,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "GET",
+    "path": "/api/data/coverage",
+    "feature": "Data coverage",
+    "milestone": "MS-4",
+    "required": false,
+    "used_by": "DataProviders"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ws/ticket",
+    "feature": "WebSocket ticket",
+    "milestone": "MS-6",
+    "required": false,
+    "used_by": "Live socket"
+  },
+  {
+    "method": "POST",
+    "path": "/api/analysis/runs",
+    "feature": "Start analysis run (MTF, SMC, signals)",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "MTF, SMC, Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analysis/runs",
+    "feature": "List runs",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analysis/runs/{run_id}",
+    "feature": "Run status",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "MTF, SMC, Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analysis/runs/{run_id}/result",
+    "feature": "Run result",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "MTF, SMC, Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analysis/runs/{run_id}/trace",
+    "feature": "Agent trace",
+    "milestone": "MS-9",
+    "required": false,
+    "used_by": "Signals"
+  },
+  {
+    "method": "POST",
+    "path": "/api/analysis/runs/{run_id}/cancel",
+    "feature": "Cancel run",
+    "milestone": "MS-9",
+    "required": false,
+    "used_by": "Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/signals",
+    "feature": "Signal list",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "Signals, Journal"
+  },
+  {
+    "method": "POST",
+    "path": "/api/signals/{signal_id}/decision",
+    "feature": "Approve or reject (paper)",
+    "milestone": "MS-11",
+    "required": false,
+    "used_by": "Signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/strategies",
+    "feature": "Strategy registry",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "POST",
+    "path": "/api/backtests",
+    "feature": "Start backtest",
+    "milestone": "MS-10",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/backtests",
+    "feature": "List backtests",
+    "milestone": "MS-10",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/backtests/{backtest_id}",
+    "feature": "Backtest detail and metrics",
+    "milestone": "MS-10",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/backtests/{backtest_id}/trades",
+    "feature": "Backtest trades",
+    "milestone": "MS-10",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/backtests/{backtest_id}/equity",
+    "feature": "Equity curve",
+    "milestone": "MS-10",
+    "required": true,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/backtests/{backtest_id}/folds",
+    "feature": "Walk-forward folds",
+    "milestone": "MS-10",
+    "required": false,
+    "used_by": "Backtesting"
+  },
+  {
+    "method": "GET",
+    "path": "/api/risk/limits",
+    "feature": "Risk limits",
+    "milestone": "MS-9",
+    "required": true,
+    "used_by": "Risk"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/risk/limits",
+    "feature": "Update risk limits",
+    "milestone": "MS-9",
+    "required": false,
+    "used_by": "Risk"
+  },
+  {
+    "method": "GET",
+    "path": "/api/paper/accounts",
+    "feature": "Paper accounts",
+    "milestone": "MS-11",
+    "required": false,
+    "used_by": "Risk, Journal"
+  },
+  {
+    "method": "GET",
+    "path": "/api/paper/accounts/{account_id}/positions",
+    "feature": "Paper positions",
+    "milestone": "MS-11",
+    "required": false,
+    "used_by": "Risk, Journal"
+  },
+  {
+    "method": "GET",
+    "path": "/api/paper/accounts/{account_id}/orders",
+    "feature": "Paper orders",
+    "milestone": "MS-11",
+    "required": false,
+    "used_by": "Journal"
+  }
+]

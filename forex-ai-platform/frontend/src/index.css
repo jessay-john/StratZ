@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 11 17 32;       /* #0B1120 */
+  --panel: 17 24 39;    /* #111827 */
+  --card: 23 32 51;     /* #172033 */
+  --line: 36 48 73;
+  --accent: 59 130 246; /* #3B82F6 */
+  --bull: 34 197 94;    /* #22C55E */
+  --bear: 239 68 68;    /* #EF4444 */
+  --warn: 245 158 11;   /* #F59E0B */
+  --fg: 248 250 252;    /* #F8FAFC */
+  --muted: 148 163 184; /* #94A3B8 */
+  color-scheme: dark;
+}
+.light {
+  --bg: 241 245 249;
+  --panel: 255 255 255;
+  --card: 255 255 255;
+  --line: 226 232 240;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  color-scheme: light;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  * { @apply border-line; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 4px; }
+}
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums; @apply font-mono; }
+}

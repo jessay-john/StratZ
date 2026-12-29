@@ -1,0 +1,5 @@
+import '@testing-library/jest-dom/vitest';
+
+// jsdom has no ResizeObserver; the chart component observes its container.
+class ResizeObserverStub { observe() {} unobserve() {} disconnect() {} }
+(globalThis as unknown as { ResizeObserver: unknown }).ResizeObserver = ResizeObserverStub;

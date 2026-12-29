@@ -1,0 +1,17 @@
+-r requirements.txt
+pytest
+pytest-asyncio
+pytest-cov
+pytest-socket
+respx
+testcontainers
+time-machine
+hypothesis
+schemathesis
+ruff
+mypy
+import-linter
+websockets
+locust
+debugpy
+pip-tools

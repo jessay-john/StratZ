@@ -1,0 +1,35 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format --check
+        entry: ruff format --check
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: bash -c 'cd backend && mypy app'
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: import-linter
+        name: import-linter
+        entry: bash -c 'cd backend && lint-imports'
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: no-env-files
+        name: block .env files
+        entry: bash -c 'for f in "$@"; do case "$f" in *.env|*.env.host) echo "Refusing to commit $f"; exit 1;; esac; done' --
+        language: system
+      - id: alembic-single-head
+        name: alembic single head
+        entry: bash -c 'cd backend && test "$(alembic heads 2>/dev/null | grep -c head)" -le 1'
+        language: system
+        pass_filenames: false
+        files: migrations/
